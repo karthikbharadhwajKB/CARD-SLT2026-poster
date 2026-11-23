@@ -1,31 +1,27 @@
 import matplotlib.pyplot as plt
-import numpy as np
 
-datasets = ["AudioCaps", "Clotho"]
-cider = {
-    "No Distill": [43.2, 22.3],
-    "LLM Distill": [43.5, 22.5],
-    "CARD*": [55.4, 27.5],
-    "SLAM-AAC (LoRA)": [66.4, 39.0],
-}
-colors = ["#d9d9d9", "#a6a6a6", "#1f5faf", "white"]
+systems = ["No Distill", "LLM Distill", "CARD*"]
+colors = ["lightgray", "lightgray", "#1f5faf"]
 
-plt.rcParams.update({"font.size": 34, "pdf.fonttype": 42})
+# CIDEr-D, beam 4; slam = SLAM-AAC (LoRA), encoder-based
+results = [
+    ("AudioCaps", [43.2, 43.5, 55.4], 66.4, 75),
+    ("Clotho", [22.3, 22.5, 27.5], 39.0, 45),
+]
 
-fig, ax = plt.subplots(figsize=(26, 5.5))
-x = np.arange(len(datasets))
-w = 0.2
-for i, (name, values) in enumerate(cider.items()):
-    style = "--" if name.startswith("SLAM") else "-"
-    bars = ax.bar(x + (i - 1.5) * w, values, w, label=name, color=colors[i],
-                  edgecolor="black", linewidth=2, linestyle=style)
-    ax.bar_label(bars, fmt="%.1f", padding=6)
+plt.rcParams.update({"font.size": 36, "pdf.fonttype": 42})
 
-ax.set_xticks(x, datasets)
-ax.set_ylabel("CIDEr-D (%)")
-ax.set_ylim(0, 80)
-ax.grid(axis="y", alpha=0.3)
-ax.set_axisbelow(True)
-ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
+fig, axes = plt.subplots(1, 2, figsize=(26, 6))
+for ax, (name, values, slam, xmax) in zip(axes, results):
+    bars = ax.barh(systems, values, color=colors, edgecolor="black")
+    ax.bar_label(bars, fmt="%.1f", padding=8)
+    ax.axvline(slam, color="gray", linestyle="--", linewidth=2.5)
+    ax.text(slam - 0.8, -0.75, f"SLAM-AAC (LoRA) {slam}", ha="right", va="center", fontsize=30, color="gray")
+    ax.set_xlim(0, xmax)
+    ax.set_ylim(2.6, -1.1)
+    ax.set_title(name)
+    ax.set_xlabel("CIDEr-D (%)")
+axes[1].tick_params(labelleft=False)
 
+fig.tight_layout()
 fig.savefig("figures/cider_results.pdf", bbox_inches="tight")

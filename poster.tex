@@ -1,5 +1,5 @@
 \pdfminorversion=7  % the included pdfs are version 1.7
-\documentclass[t]{beamer}
+\documentclass[t,xcolor=table]{beamer}
 \usetheme{cardposter}
 \usepackage{qrcode}
 
@@ -105,14 +105,39 @@
   \end{block}
 
   \begin{block}{5. Distillation routing ablation}
-    \placeholder{70cm}{18.7cm}{routing table}
+    {\small\setlength{\tabcolsep}{25pt}\renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{@{}ll*{8}{c}@{}}
+      \toprule
+      & & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
+      \cmidrule(lr){3-6} \cmidrule(l){7-10}
+      Variant & Teacher supervision & CD & SD & SC & MT & CD & SD & SC & MT \\
+      \midrule
+      SLAM-AAC (no LoRA) & encoder kept at inference & 59.8 & 38.7 & 17.5 & 23.7 & 32.0 & 22.3 & 12.2 & 16.4 \\
+      SLAM-AAC (LoRA) & encoder kept at inference & 66.4 & 41.9 & 17.3 & 23.3 & 39.0 & 25.8 & 12.7 & 16.2 \\
+      \midrule
+      \textit{No Distill} & no teacher & 43.2 & 27.9 & 12.6 & 18.4 & 22.3 & 15.5 & 8.6 & 13.0 \\
+      \textit{LLM Distill} & LLM only & 43.5 & 27.8 & 12.2 & 18.4 & 22.5 & 15.1 & 8.4 & 13.0 \\
+      \textit{Proj\_Full} & all stages $\rightarrow$ projector & 40.7 & 26.4 & 12.1 & 17.8 & 21.2 & 14.6 & 8.1 & 12.7 \\
+      \textit{Proj\_Early} & early stages $\rightarrow$ projector & 52.5 & 33.3 & 14.1 & 20.1 & 24.3 & 16.6 & 8.9 & 13.1 \\
+      \textit{Reversed Routing} & early $\rightarrow$ LLM, late $\rightarrow$ projector & 50.0 & 31.8 & 13.5 & 19.3 & 22.8 & 15.9 & 9.0 & 13.2 \\
+      CARD$^\diamond$ & all stages $\rightarrow$ projector + LLM supervision & 49.9 & 32.0 & 14.1 & 20.3 & 24.8 & 17.1 & 9.4 & 13.1 \\
+      \rowcolor{posterlight}
+      \textbf{CARD*} & early $\rightarrow$ projector, late $\rightarrow$ LLM & \textbf{55.4} & \textbf{35.2} & \textbf{15.1} & \textbf{21.2} & \textbf{27.5} & \textbf{18.8} & \textbf{10.1} & \textbf{14.2} \\
+      \bottomrule
+    \end{tabular}\par}
 
-    \todo{routing controls note}
+    {\footnotesize CD = CIDEr-D, SD = SPIDEr, SC = SPICE, MT = METEOR. All scores are percentages.
+    SLAM-AAC retains the CLAP encoder used as CARD's teacher.\par}
+
+    \textbf{Routing controls.} LLM-only distillation improves on \textit{No Distill} by 0.3 CIDEr-D
+    points on AudioCaps and 0.2 on Clotho. Routing all stages to the projector lowers both scores
+    relative to \textit{No Distill}. Reversing \textit{CARD*}'s assignment lowers both scores while
+    keeping two teacher stages per component.
   \end{block}
 
   \begin{block}{6. Teacher-stage analysis}
-    \placeholder{33cm}{16cm}{linear probes}\hfill
-    \placeholder{33cm}{16cm}{projector CKA}
+    \placeholder{33cm}{13.8cm}{linear probes}\hfill
+    \placeholder{33cm}{13.8cm}{projector CKA}
   \end{block}
 \end{column}
 

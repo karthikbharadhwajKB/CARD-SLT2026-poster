@@ -105,7 +105,7 @@
   \end{block}
 
   \begin{block}{5. Distillation routing ablation}
-    {\small\setlength{\tabcolsep}{25pt}\renewcommand{\arraystretch}{1.1}
+    {\small\setlength{\tabcolsep}{25pt}
     \begin{tabular}{@{}ll*{8}{c}@{}}
       \toprule
       & & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
@@ -134,15 +134,23 @@
     relative to \textit{No Distill}. Reversing \textit{CARD*}'s assignment lowers both scores while
     keeping two teacher stages per component.
   \end{block}
-
-  \begin{block}{6. Teacher-stage analysis}
-    \placeholder{33cm}{13.8cm}{linear probes}\hfill
-    \placeholder{33cm}{13.8cm}{projector CKA}
-  \end{block}
 \end{column}
 
 % right
 \begin{column}{53.7cm}
+  \begin{block}{6. Teacher-stage analysis}
+    {\bfseries Sound events are easier to predict from later stages. The projector aligns most
+    closely with early stages.\par}
+
+    \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
+
+    \small\textbf{Figure 3.} (a) Sound-event prediction improves with depth. Linear probes use
+    mean-pooled features. Low-level acoustic predictability remains broadly stable across the four
+    stages. (b) The projector aligns most closely with early stages even before training. The dashed
+    curve shows mean CKA across three random initializations of the projector. Similarity between
+    teacher stages decreases with separation. CKA is 0.80 for $t_0/t_1$ and 0.22 for $t_0/t_3$.
+  \end{block}
+
   \begin{block}{7. Training ablation and transfer}
     \placeholder{53.7cm}{8.5cm}{phase-wise table}
 

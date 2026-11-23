@@ -11,7 +11,7 @@ df = pd.DataFrame({
 sns.set_theme(context="poster", style="whitegrid", font_scale=1.5)
 palette = sns.color_palette("Blues", 3) + ["0.75"]
 
-fig, ax = plt.subplots(figsize=(26, 6))
+fig, ax = plt.subplots(figsize=(26, 7))
 sns.barplot(data=df, x="Dataset", y="CIDEr-D (%)", hue="System", palette=palette, ax=ax)
 for bars in ax.containers:
     ax.bar_label(bars, fmt="%.1f")

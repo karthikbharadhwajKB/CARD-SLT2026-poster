@@ -40,24 +40,51 @@
 % left
 \begin{column}{100cm}
   \begin{block}{1. Model architecture}
-    \includegraphics[width=100cm]{figures/card_architecture.pdf}
+    \centering\includegraphics[width=90cm, trim=46 13 23 19, clip]{figures/card_architecture.pdf}
 
     \centering{\fontsize{54}{64}\selectfont\bfseries
-      \textcolor{posterblue}{Early CLAP stages} supervise the projector.
-      \textcolor{posterblue}{Later stages} supervise the language model.\par}
+      \textcolor{posterblue}{Early CLAP stages} ($t_0, t_1$) supervise the projector.
+      \textcolor{posterblue}{Later stages} ($t_2, t_3$) supervise the language model.\par}
 
-    \raggedright\small\todo{Fig. 1 caption}
+    \raggedright\small\textbf{Figure 1.} CARD uses CLAP as a teacher during training and generates
+    captions without a pretrained audio encoder at inference. At inference, CARD retains the shared,
+    parameter-free log-Mel frontend, the audio projector, and LoRA-merged Qwen3-4B. The pretrained
+    CLAP encoder is used only during training.
   \end{block}
 
   \begin{columns}[t,totalwidth=100cm]
     \begin{column}{40cm}
       \begin{block}{2. Motivation}
-        \placeholder{40cm}{17cm}{three points, research question}
+        \begin{itemize}
+          \item \textbf{Encoder-based captioning.} A separate pretrained audio encoder processes each
+            clip before the language model generates a caption.
+          \item \textbf{Encoder-free captioning.} Removing the pretrained encoder requires the student
+            to learn acoustic representations and caption generation jointly.
+          \item \textbf{LLM-only distillation.} Prior methods direct teacher supervision to the
+            language model. The projector learns from the captioning objective alone.
+        \end{itemize}
+        \textbf{Research question.} How should teacher knowledge be distributed across the
+        components of an encoder-free audio captioning model?
       \end{block}
     \end{column}
     \begin{column}{56.5cm}
       \begin{block}{3. Cross-component distillation}
-        \placeholder{56.5cm}{17cm}{student, teacher, stage assignment, training schedule, losses}
+        \textbf{Student.} A convolutional projector maps a 64-band log-Mel spectrogram to audio
+        tokens for LoRA-adapted Qwen3-4B.
+
+        \textbf{Teacher.} A frozen CLAP-HTSAT encoder provides four intermediate representations,
+        $t_0$ through $t_3$.
+
+        \textbf{Stage assignment.} Cosine distillation aligns projector outputs with $t_0$ and $t_1$.
+        At audio-token positions in the language model, $t_2$ supervises representations averaged
+        over blocks 0--8, and $t_3$ supervises representations averaged over blocks 9--11.
+
+        \textbf{Training schedule.} Phase 1 combines captioning loss with projector and
+        language-model distillation. The teacher and distillation heads are removed after Phase 1.
+        Phase 2 fine-tunes the student separately on each captioning benchmark.
+
+        \centering Phase 1: $L = L_\text{cap} + L_\text{proj} + L_\text{llm}$
+        \qquad Phase 2: $L = L_\text{cap}$
       \end{block}
     \end{column}
   \end{columns}

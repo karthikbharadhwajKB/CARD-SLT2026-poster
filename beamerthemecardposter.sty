@@ -1,0 +1,119 @@
+\ProvidesPackage{beamerthemecardposter}
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{tgheros}
+\RequirePackage{booktabs}
+
+% page: 237.7 x 118.9 cm (7.8 x 3.9 ft)
+\geometry{papersize={237.7cm,118.9cm}}
+\setbeamersize{text margin left=3.5cm, text margin right=3.5cm}
+
+% four columns
+\newlength{\colwidth}
+\newlength{\sepwidth}
+\setlength{\colwidth}{55.05cm}
+\setlength{\sepwidth}{3.5cm}
+
+% font sizes
+\renewcommand{\tiny}{\fontsize{22}{27}\selectfont}
+\renewcommand{\scriptsize}{\fontsize{26}{32}\selectfont}
+\renewcommand{\footnotesize}{\fontsize{30}{37}\selectfont}
+\renewcommand{\small}{\fontsize{35}{43}\selectfont}
+\renewcommand{\normalsize}{\fontsize{42}{52}\selectfont}
+\renewcommand{\large}{\fontsize{50}{61}\selectfont}
+\renewcommand{\Large}{\fontsize{60}{72}\selectfont}
+\renewcommand{\LARGE}{\fontsize{72}{86}\selectfont}
+\renewcommand{\huge}{\fontsize{88}{104}\selectfont}
+\renewcommand{\Huge}{\fontsize{110}{128}\selectfont}
+\newcommand{\VeryHuge}{\fontsize{156}{176}\selectfont}
+
+% colours
+\definecolor{posterblue}{HTML}{1F5FAF}
+\definecolor{postergrey}{HTML}{4A4A4A}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=posterblue}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+\setbeamercolor{enumerate item}{fg=black}
+\setbeamercolor{caption name}{fg=black}
+\setbeamertemplate{navigation symbols}{}
+
+% header: title block on the left, logos on the right
+\newcommand{\headerright}[1]{\def\@headerright{#1}}
+\headerright{}
+\def\beamer@andtitle{\enspace\textperiodcentered\enspace}
+\def\beamer@andinst{\qquad}
+
+\setbeamertemplate{headline}{%
+  \vskip 3.2cm
+  \hbox to\paperwidth{\hskip 3.5cm
+    \begin{minipage}[c]{150cm}
+      \raggedright
+      {\VeryHuge\bfseries\inserttitle\par}
+      \vskip 30pt
+      {\Large\bfseries\color{posterblue}\insertauthor\par}
+      \vskip 16pt
+      {\normalsize\color{postergrey}\insertinstitute\par}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{80cm}
+      \raggedleft\@headerright
+    \end{minipage}%
+    \hskip 3.5cm}
+  \vskip 1.4cm
+  \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 4pt width 230.7cm}\hfil}
+  \vskip 2cm
+}
+
+% footer
+\newcommand{\footercontent}[1]{\def\@footercontent{#1}}
+\footercontent{}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 2pt width 230.7cm}\hfil}
+  \vskip 1.2cm
+  \hbox to\paperwidth{\hskip 3.5cm
+    \begin{minipage}[c]{230.7cm}
+      \small\color{postergrey}\@footercontent
+    \end{minipage}\hfil}
+  \vskip 2.4cm
+}
+
+% blocks: blue heading with a rule under it
+\setbeamertemplate{block begin}{%
+  \par
+  {\LARGE\bfseries\color{posterblue}\insertblocktitle\strut\par}
+  \vskip 2pt
+  {\color{posterblue}\hrule height 2.5pt}
+  \vskip 22pt
+  \raggedright
+  \setlength{\parskip}{18pt}%
+}
+\setbeamertemplate{block end}{\par\vskip 60pt}
+
+% lists
+\setlength{\leftmargini}{44pt}
+\setlength{\leftmarginii}{40pt}
+\setlength{\labelsep}{16pt}
+\def\@listi{\leftmargin\leftmargini \topsep 12pt \parsep 0pt \itemsep 14pt}
+\def\@listii{\leftmargin\leftmarginii \topsep 8pt \parsep 0pt \itemsep 8pt}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamerfont{itemize/enumerate subbody}{size=\small}
+
+% captions: "Figure 1. text", left aligned
+\setbeamertemplate{caption}{%
+  \parbox[t]{\hsize}{\raggedright{\bfseries\insertcaptionname~\insertcaptionnumber.}\enspace\insertcaption}}
+\setlength{\abovecaptionskip}{16pt}
+\setlength{\belowcaptionskip}{12pt}
+
+% tables
+\setlength{\tabcolsep}{16pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\heavyrulewidth}{3pt}
+\setlength{\lightrulewidth}{1.8pt}
+\setlength{\cmidrulewidth}{1.5pt}
+\setlength{\aboverulesep}{8pt}
+\setlength{\belowrulesep}{12pt}

@@ -1,0 +1,74 @@
+\documentclass[t]{beamer}
+\usetheme{cardposter}
+
+\newcommand{\todo}[1]{\textcolor{gray}{\textit{#1}}}
+
+\title{\textcolor{posterblue}{CARD:} Cross-component Audio Representation\\
+  Distillation for Encoder-Free Audio Captioning}
+
+\author{Ganesh Pavan Kartikeya Bharadwaj Kolluri\inst{1} \and Yuchen Zhang\inst{1,2} \and
+  Michael Kampouridis\inst{1} \and Ravi Shekhar\inst{1,2}}
+
+\institute{\inst{1}School of Computer Science and Electronic Engineering, University of Essex \and
+  \inst{2}Institute for Analytics and Data Science, University of Essex}
+
+\headerright{\todo{logos, QR code}}
+
+\footercontent{%
+  \parbox{143cm}{\raggedright This work was supported by a Knowledge Transfer Partnership project
+    (Project No.~10131983), funded by UKRI through Innovate UK in collaboration with Hivedome.
+    This work was also partially funded by UKRI and the European Union's Horizon Europe Research
+    and Innovation Programme through the ELOQUENCE project (Grant Agreement No.~101135916).}%
+  \hfill\todo{funder logos}}
+
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t,onlytextwidth]
+
+% column 1
+\begin{column}{\colwidth}
+  \begin{block}{1. Model architecture}
+    \todo{Fig. 1 + caption}
+  \end{block}
+
+  \begin{block}{2. Motivation}
+    \todo{three points, research question}
+  \end{block}
+\end{column}
+
+% column 2
+\begin{column}{\colwidth}
+  \begin{block}{3. Cross-component distillation}
+    \todo{student, teacher, stage assignment, training schedule, losses}
+  \end{block}
+
+  \begin{block}{4. Captioning results}
+    \todo{CIDEr-D chart, AudioCaps and Clotho}
+  \end{block}
+\end{column}
+
+% column 3
+\begin{column}{\colwidth}
+  \begin{block}{5. Distillation routing ablation}
+    \todo{routing table, note on the controls}
+  \end{block}
+
+  \begin{block}{6. Teacher-stage analysis}
+    \todo{two charts: linear probes, projector alignment}
+  \end{block}
+\end{column}
+
+% column 4
+\begin{column}{\colwidth}
+  \begin{block}{7. Training ablation and transfer}
+    \todo{phase-wise table, Clotho-AQA table}
+  \end{block}
+
+  \begin{block}{8. Contributions}
+    \todo{three contributions}
+  \end{block}
+\end{column}
+
+\end{columns}
+\end{frame}
+\end{document}

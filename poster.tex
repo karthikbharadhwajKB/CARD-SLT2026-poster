@@ -1,5 +1,7 @@
+\pdfminorversion=7  % the included pdfs are version 1.7
 \documentclass[t]{beamer}
 \usetheme{cardposter}
+\usepackage{qrcode}
 
 \newcommand{\todo}[1]{\textcolor{gray}{\textit{#1}}}
 
@@ -12,7 +14,15 @@
 \institute{\inst{1}School of Computer Science and Electronic Engineering, University of Essex \and
   \inst{2}Institute for Analytics and Data Science, University of Essex}
 
-\headerright{\todo{logos, QR code}}
+% logos and QR code
+\headerright{%
+  \raisebox{-.5\height}{\includegraphics[width=14cm]{logos/essex.pdf}}\hspace{3cm}%
+  \raisebox{-.5\height}{\includegraphics[width=22cm]{logos/iads.png}}\hspace{3cm}%
+  \raisebox{-.5\height}{\shortstack{\includegraphics[width=22cm]{logos/slt2026.png}\\[5mm]
+    {\small\color{postergrey}IEEE SLT \textperiodcentered\ 13--16 December 2026}}}\hspace{3cm}%
+  % 15mm below the QR code so the quiet zone stays empty
+  \raisebox{-.5\height}{\shortstack{\qrcode[height=11cm]{https://github.com/KarthikKolluriKB/CARD}\\[15mm]
+    {\large\bfseries\color{posterblue}Code}}}}
 
 \footercontent{%
   \parbox{143cm}{\raggedright This work was supported by a Knowledge Transfer Partnership project

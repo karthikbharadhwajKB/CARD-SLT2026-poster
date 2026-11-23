@@ -6,8 +6,8 @@
 \newcommand{\todo}[1]{\textcolor{gray}{\textit{#1}}}
 \newcommand{\placeholder}[3]{\fcolorbox{lightgray}{white}{%
   \parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering\todo{#3}}}}
-\newcommand{\highlight}[1]{{\setlength{\fboxsep}{16pt}\setlength{\fboxrule}{3pt}%
-  \fcolorbox{posterblue}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\raggedright #1}}}}
+\newcommand{\highlight}[1]{\par\vskip 18pt{\color{posterblue}\hrule height 4pt}\vskip 16pt
+  {\raggedright #1\par}\vskip 16pt{\color{posterblue}\hrule height 2pt}}
 
 \title{\textcolor{posterblue}{CARD:} Cross-component Audio Representation\\
   Distillation for Encoder-Free Audio Captioning}

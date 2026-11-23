@@ -4,6 +4,8 @@
 \usepackage{qrcode}
 
 \newcommand{\todo}[1]{\textcolor{gray}{\textit{#1}}}
+\newcommand{\placeholder}[3]{\fcolorbox{lightgray}{white}{%
+  \parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering\todo{#3}}}}
 
 \title{\textcolor{posterblue}{CARD:} Cross-component Audio Representation\\
   Distillation for Encoder-Free Audio Captioning}
@@ -35,43 +37,60 @@
 \begin{frame}[t]
 \begin{columns}[t,onlytextwidth]
 
-% column 1
-\begin{column}{\colwidth}
+% left
+\begin{column}{100cm}
   \begin{block}{1. Model architecture}
-    \todo{Fig. 1 + caption}
+    \includegraphics[width=100cm]{figures/card_architecture.pdf}
+
+    \centering{\fontsize{54}{64}\selectfont\bfseries
+      \textcolor{posterblue}{Early CLAP stages} supervise the projector.
+      \textcolor{posterblue}{Later stages} supervise the language model.\par}
+
+    \raggedright\small\todo{Fig. 1 caption}
   \end{block}
 
-  \begin{block}{2. Motivation}
-    \todo{three points, research question}
-  \end{block}
+  \begin{columns}[t,totalwidth=100cm]
+    \begin{column}{40cm}
+      \begin{block}{2. Motivation}
+        \placeholder{40cm}{17cm}{three points, research question}
+      \end{block}
+    \end{column}
+    \begin{column}{56.5cm}
+      \begin{block}{3. Cross-component distillation}
+        \placeholder{56.5cm}{17cm}{student, teacher, stage assignment, training schedule, losses}
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{column}
 
-% column 2
-\begin{column}{\colwidth}
-  \begin{block}{3. Cross-component distillation}
-    \todo{student, teacher, stage assignment, training schedule, losses}
-  \end{block}
-
+% middle
+\begin{column}{70cm}
   \begin{block}{4. Captioning results}
-    \todo{CIDEr-D chart, AudioCaps and Clotho}
+    \placeholder{70cm}{10cm}{CIDEr-D bars, AudioCaps and Clotho side by side}
   \end{block}
-\end{column}
 
-% column 3
-\begin{column}{\colwidth}
   \begin{block}{5. Distillation routing ablation}
-    \todo{routing table, note on the controls}
+    \placeholder{70cm}{18.7cm}{routing table}
+
+    \todo{routing controls note}
   \end{block}
 
   \begin{block}{6. Teacher-stage analysis}
-    \todo{two charts: linear probes, projector alignment}
+    \placeholder{33cm}{16cm}{linear probes}\hfill
+    \placeholder{33cm}{16cm}{projector CKA}
   \end{block}
 \end{column}
 
-% column 4
-\begin{column}{\colwidth}
+% right
+\begin{column}{53.7cm}
   \begin{block}{7. Training ablation and transfer}
-    \todo{phase-wise table, Clotho-AQA table}
+    \placeholder{53.7cm}{8.5cm}{phase-wise table}
+
+    \todo{+18.2 sentence}
+
+    \placeholder{53.7cm}{8.5cm}{Clotho-AQA table}
+
+    \todo{76.98\% sentence}
   \end{block}
 
   \begin{block}{8. Contributions}

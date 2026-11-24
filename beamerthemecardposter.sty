@@ -52,8 +52,6 @@
       {\Large\bfseries\color{posterblue}\insertauthor\par}
       \vskip 12pt
       {\normalsize\color{postergrey}\insertinstitute\par}
-      \vskip 20pt
-      {\large\bfseries\@headerpoints\par}
     \end{minipage}%
     \hfill
     \begin{minipage}[c]{80cm}
@@ -62,7 +60,9 @@
     \hskip 3.5cm}
   \vskip 1cm
   \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 4pt width 230.7cm}\hfil}
-  \vskip 1.5cm
+  \vskip 0.7cm
+  \hbox to\paperwidth{\hfil\colorbox{posterlight}{\parbox[c][2.6cm][c]{\dimexpr230.7cm-2\fboxsep}{\centering\Large\bfseries\@headerpoints}}\hfil}
+  \vskip 0.7cm
 }
 
 % footer

@@ -8,7 +8,7 @@
   \parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering\todo{#3}}}}
 \newcommand{\highlight}[1]{\par\vskip 18pt{\color{posterblue}\hrule height 4pt}\nointerlineskip
   {\parskip 0pt\noindent\setlength{\fboxsep}{16pt}\colorbox{posterlight}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep}{\large\fontfamily{qpl}\selectfont\raggedright #1}}}\par\nointerlineskip
+    \parbox{\dimexpr\linewidth-2\fboxsep}{\large\raggedright #1}}}\par\nointerlineskip
   {\color{posterblue}\hrule height 2pt}}
 
 \title{\textcolor{posterblue}{CARD:} Cross-component Audio Representation\\
@@ -60,8 +60,7 @@
 
     \raggedright\small\textbf{Figure 1.} CARD uses CLAP as a teacher during training and generates
     captions without a pretrained audio encoder at inference. At inference, CARD retains the shared,
-    parameter-free log-Mel frontend, the audio projector, and LoRA-merged Qwen3-4B. The pretrained
-    CLAP encoder is used only during training.
+    parameter-free log-Mel frontend, the audio projector, and LoRA-merged Qwen3-4B.
   \end{block}
 
   \begin{columns}[t,totalwidth=100cm]
@@ -110,9 +109,13 @@
       \includegraphics[width=\linewidth]{figures/cider_results.pdf}
     \end{minipage}\hfill
     \begin{minipage}[c]{21cm}
-      \raggedright\small\textbf{Figure 2.} CIDEr-D (\%) on the AudioCaps test split and the Clotho
-      evaluation split, using beam width 4. Matched routing improves CIDEr-D by 11.9 points on
-      AudioCaps and 5.0 on Clotho over LLM-only distillation.
+      \raggedright
+      {\Large\bfseries\color{posterblue}+11.9} points on AudioCaps and 5.0 on Clotho over
+      LLM-only distillation
+
+      \vskip 20pt
+      {\small\textbf{Figure 2.} CIDEr-D (\%) on the AudioCaps test split and the Clotho
+      evaluation split, using a beam size of 4.\par}
     \end{minipage}
   \end{block}
 

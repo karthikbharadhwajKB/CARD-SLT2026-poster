@@ -11,12 +11,12 @@ df = pd.DataFrame({
 sns.set_theme(context="poster", style="whitegrid", font_scale=1.5)
 palette = sns.color_palette("Blues", 3) + ["0.75"]
 
-fig, ax = plt.subplots(figsize=(26, 7))
+fig, ax = plt.subplots(figsize=(26, 4.5))
 sns.barplot(data=df, x="Dataset", y="CIDEr-D (%)", hue="System", palette=palette, ax=ax)
 for bars in ax.containers:
     ax.bar_label(bars, fmt="%.1f")
 ax.set_xlabel("")
 ax.set_ylim(0, 75)
-sns.move_legend(ax, "upper right", ncol=2, frameon=False, title=None)
+sns.move_legend(ax, "center left", bbox_to_anchor=(1, 0.5), frameon=False, title=None)
 
 fig.savefig("figures/cider_results.pdf", bbox_inches="tight")

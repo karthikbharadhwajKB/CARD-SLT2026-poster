@@ -134,6 +134,10 @@
     relative to \textit{No Distill}. Reversing \textit{CARD*}'s assignment lowers both scores while
     keeping two teacher stages per component.
   \end{block}
+
+  \begin{block}{8. Contributions}
+    \todo{three contributions}
+  \end{block}
 \end{column}
 
 % right
@@ -152,17 +156,47 @@
   \end{block}
 
   \begin{block}{7. Training ablation and transfer}
-    \placeholder{53.7cm}{8.5cm}{phase-wise table}
+    \textbf{Phase-wise ablation.} {\small Phase 1 combines captioning and distillation on a mixture of
+    captioned-audio datasets, with text-only instruction batches interleaved. Phase 2 uses captioning
+    loss on the target benchmark. LoRA rank and scaling are both 16.\par}
 
-    \todo{+18.2 sentence}
+    {\small\setlength{\tabcolsep}{20pt}
+    \begin{tabular}{@{}l*{8}{c}@{}}
+      \toprule
+      & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
+      \cmidrule(lr){2-5} \cmidrule(l){6-9}
+      Training & CD & SD & SC & MT & CD & SD & SC & MT \\
+      \midrule
+      Phase 1 only & 10.3 & 10.6 & 11.0 & 16.2 & 6.3 & 6.2 & 6.0 & 11.2 \\
+      Phase 2 only & 37.2 & 24.2 & 11.2 & 17.2 & 16.5 & 13.3 & 6.8 & 12.1 \\
+      \rowcolor{posterlight}
+      \textbf{Phase 1 + 2} & \textbf{55.4} & \textbf{35.2} & \textbf{15.1} & \textbf{21.2} & \textbf{27.5} & \textbf{18.8} & \textbf{10.1} & \textbf{14.2} \\
+      \bottomrule
+    \end{tabular}\par}
 
-    \placeholder{53.7cm}{8.5cm}{Clotho-AQA table}
+    {\Large\bfseries\color{posterblue}+18.2} AudioCaps CIDEr-D gain from adding Phase 1 pretraining\\
+    The same comparison gives a gain of 11.0 points on Clotho.
 
-    \todo{76.98\% sentence}
-  \end{block}
+    \vskip 30pt
+    \textbf{Generalization to Clotho-AQA.} {\small Accuracy (\%) on 1,442 yes/no test questions. The
+    first three rows are zero-shot on Clotho-AQA. The last row uses task-specific fine-tuning.\par}
 
-  \begin{block}{8. Contributions}
-    \todo{three contributions}
+    {\small\setlength{\tabcolsep}{20pt}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      Training & \textit{No Distill} & CARD* & SLAM-AAC \\
+      \midrule
+      \rowcolor{posterlight}
+      Phase 1 & 60.47 & \textbf{76.98} & 80.58 \\
+      Phase 1 + 2 (AudioCaps) & 62.90 & 75.10 & 76.63 \\
+      Phase 1 + 2 (Clotho) & 66.71 & 78.64 & 77.41 \\
+      \midrule
+      Fine-tuned on Clotho-AQA & 73.51 & 80.72 & 83.70 \\
+      \bottomrule
+    \end{tabular}\par}
+
+    {\Large\bfseries\color{posterblue}76.98\%} Zero-shot CARD* accuracy after Phase 1\\
+    60.47\% for \textit{No Distill}. 80.72\% for CARD* after Clotho-AQA fine-tuning.
   \end{block}
 \end{column}
 

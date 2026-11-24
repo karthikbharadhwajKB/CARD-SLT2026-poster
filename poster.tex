@@ -95,6 +95,7 @@
         language-model distillation. The teacher and distillation heads are removed after Phase 1.
         Phase 2 fine-tunes the student separately on each captioning benchmark.
 
+        \vskip 62pt
         \highlight{\centering Phase 1: $L = L_\text{cap} + L_\text{proj} + L_\text{llm}$
           \qquad Phase 2: $L = L_\text{cap}$}
       \end{block}
@@ -142,13 +143,13 @@
 
     \textbf{Routing controls.} LLM-only distillation improves on \textit{No Distill} by 0.3 CIDEr-D
     points on AudioCaps and 0.2 on Clotho. Routing all stages to the projector lowers both scores
-    relative to \textit{No Distill}. Reversing \textit{CARD*}'s assignment lowers both scores while
+    relative to \textit{No Distill}. Reversing CARD*'s assignment lowers both scores while
     keeping two teacher stages per component.
   \end{block}
 
   \begin{block}{6. Teacher-stage analysis}
-    {\bfseries Sound events are easier to predict from later stages. The projector aligns most
-    closely with early stages.\par}
+    {\bfseries \textcolor{posterblue}{Sound events} are easier to predict from later stages.
+    \textcolor{posterblue}{The projector} aligns most closely with early stages.\par}
 
     \begin{minipage}[c]{49cm}
       \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
@@ -169,7 +170,7 @@
     captioned-audio datasets, with text-only instruction batches interleaved. Phase 2 uses captioning
     loss on the target benchmark. LoRA rank and scaling are both 16.\par}
 
-    {\small\setlength{\tabcolsep}{20pt}
+    {\small\setlength{\tabcolsep}{43pt}
     \begin{tabular}{@{}l*{8}{c}@{}}
       \toprule
       & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
@@ -190,7 +191,7 @@
     \textbf{Generalization to Clotho-AQA.} {\small Accuracy (\%) on 1,442 yes/no test questions. The
     first three rows are zero-shot on Clotho-AQA. The last row uses task-specific fine-tuning.\par}
 
-    {\small\setlength{\tabcolsep}{20pt}
+    {\setlength{\tabcolsep}{72pt}
     \begin{tabular}{@{}lccc@{}}
       \toprule
       Training & \textit{No Distill} & CARD* & SLAM-AAC \\

@@ -95,17 +95,20 @@
 \end{column}
 
 % middle
-\begin{column}{70cm}
+\begin{column}{73cm}
   \begin{block}{4. Captioning results}
-    \includegraphics[width=\linewidth]{figures/cider_results.pdf}
-
-    \raggedright\small\textbf{Figure 2.} CIDEr-D (\%) on the AudioCaps test split and the Clotho
-    evaluation split, using beam width 4. Matched routing improves CIDEr-D by 11.9 points on AudioCaps
-    and 5.0 on Clotho over LLM-only distillation.
+    \begin{minipage}[c]{50cm}
+      \includegraphics[width=\linewidth]{figures/cider_results.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{21cm}
+      \raggedright\small\textbf{Figure 2.} CIDEr-D (\%) on the AudioCaps test split and the Clotho
+      evaluation split, using beam width 4. Matched routing improves CIDEr-D by 11.9 points on
+      AudioCaps and 5.0 on Clotho over LLM-only distillation.
+    \end{minipage}
   \end{block}
 
   \begin{block}{5. Distillation routing ablation}
-    {\small\setlength{\tabcolsep}{25pt}
+    {\small\setlength{\tabcolsep}{25pt}\renewcommand{\arraystretch}{1.0}
     \begin{tabular}{@{}ll*{8}{c}@{}}
       \toprule
       & & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
@@ -135,36 +138,27 @@
     keeping two teacher stages per component.
   \end{block}
 
-  \begin{block}{8. Contributions}
-    \begin{enumerate}
-      \item \textbf{Encoder-free audio captioning.} CARD generates captions using a convolutional
-        projector and LoRA-merged Qwen3-4B. Removing the pretrained audio encoder at inference
-        reduces the learned audio interface from 34.4M to 13.2M parameters.
-      \item \textbf{Cross-component distillation.} CARD routes early CLAP stages to the audio
-        projector and later stages to the language model. Linear probes and centered kernel
-        alignment support this assignment.
-      \item \textbf{Effect of teacher-stage assignment.} Matched routing improves CIDEr-D by 11.9
-        points on AudioCaps and 5.0 on Clotho over LLM-only distillation. Reversing the assignment
-        lowers scores on both benchmarks.
-    \end{enumerate}
-  \end{block}
-\end{column}
-
-% right
-\begin{column}{53.7cm}
   \begin{block}{6. Teacher-stage analysis}
     {\bfseries Sound events are easier to predict from later stages. The projector aligns most
     closely with early stages.\par}
 
-    \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
-
-    \small\textbf{Figure 3.} (a) Sound-event prediction improves with depth. Linear probes use
-    mean-pooled features. Low-level acoustic predictability remains broadly stable across the four
-    stages. (b) The projector aligns most closely with early stages even before training. The dashed
-    curve shows mean CKA across three random initializations of the projector. Similarity between
-    teacher stages decreases with separation. CKA is 0.80 for $t_0/t_1$ and 0.22 for $t_0/t_3$.
+    \begin{minipage}[c]{46cm}
+      \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{25cm}
+      \raggedright\small\textbf{Figure 3.} (a) Sound-event prediction improves with depth. Linear
+      probes use mean-pooled features. Low-level acoustic predictability remains broadly stable
+      across the four stages. (b) The projector aligns most closely with early stages even before
+      training. The dashed curve shows mean CKA across three random initializations of the
+      projector. Similarity between teacher stages decreases with separation. CKA is 0.80 for
+      $t_0/t_1$ and 0.22 for $t_0/t_3$.
+    \end{minipage}
   \end{block}
 
+\end{column}
+
+% right
+\begin{column}{50.7cm}
   \begin{block}{7. Training ablation and transfer}
     \textbf{Phase-wise ablation.} {\small Phase 1 combines captioning and distillation on a mixture of
     captioned-audio datasets, with text-only instruction batches interleaved. Phase 2 uses captioning
@@ -207,6 +201,20 @@
 
     {\Large\bfseries\color{posterblue}76.98\%} Zero-shot CARD* accuracy after Phase 1\\
     60.47\% for \textit{No Distill}. 80.72\% for CARD* after Clotho-AQA fine-tuning.
+  \end{block}
+
+  \begin{block}{8. Contributions}
+    \begin{enumerate}
+      \item \textbf{Encoder-free audio captioning.} CARD generates captions using a convolutional
+        projector and LoRA-merged Qwen3-4B. Removing the pretrained audio encoder at inference
+        reduces the learned audio interface from 34.4M to 13.2M parameters.
+      \item \textbf{Cross-component distillation.} CARD routes early CLAP stages to the audio
+        projector and later stages to the language model. Linear probes and centered kernel
+        alignment support this assignment.
+      \item \textbf{Effect of teacher-stage assignment.} Matched routing improves CIDEr-D by 11.9
+        points on AudioCaps and 5.0 on Clotho over LLM-only distillation. Reversing the assignment
+        lowers scores on both benchmarks.
+    \end{enumerate}
   \end{block}
 \end{column}
 

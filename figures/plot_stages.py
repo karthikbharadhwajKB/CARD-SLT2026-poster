@@ -25,13 +25,13 @@ align = pd.DataFrame({
 sns.set_theme(context="poster", style="whitegrid", font_scale=1.3)
 blues = sns.color_palette("Blues", 3)
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(20, 7.3))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(17, 6.9))
 
 sns.lineplot(data=probes, x="stage", y="score", hue="probe", palette=[blues[1], blues[2]],
              marker="o", markersize=16, linewidth=4, ax=ax1)
 ax1.axhline(probe["_meta"]["chance_map"], color="gray", linestyle="--", linewidth=3,
             label="Chance mAP (0.125)")
-ax1.set_title("(a) Linear probes of teacher stages", fontsize=30)
+ax1.set_title("(a) Linear probes of teacher stages", fontsize=28, pad=24)
 ax1.set_xlabel("")
 ax1.set_ylabel("Probe score")
 ax1.set_ylim(0, 1)
@@ -40,7 +40,7 @@ ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False)
 
 sns.lineplot(data=align, x="stage", y="CKA", hue="projector", style="projector",
              palette=[blues[2], "gray"], markers=True, markersize=16, linewidth=4, ax=ax2)
-ax2.set_title("(b) Projector alignment with teacher stages", fontsize=30)
+ax2.set_title("(b) Projector alignment with teacher stages", fontsize=28, pad=24)
 ax2.set_xlabel("")
 ax2.set_ylim(0, 1)
 ax2.set_yticks([0, 0.5, 1])

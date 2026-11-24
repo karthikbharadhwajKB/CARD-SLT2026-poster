@@ -25,7 +25,7 @@ align = pd.DataFrame({
 sns.set_theme(context="poster", style="whitegrid", font_scale=1.3)
 blues = sns.color_palette("Blues", 3)
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(17, 6.9))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(17, 6.6))
 
 sns.lineplot(data=probes, x="stage", y="score", hue="probe", palette=[blues[1], blues[2]],
              marker="o", markersize=16, linewidth=4, ax=ax1)

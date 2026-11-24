@@ -37,7 +37,7 @@
     and Innovation Programme through the ELOQUENCE project (Grant Agreement No.~101135916).}%
   \hfill
   \raisebox{-.5\height}{\includegraphics[height=4.2cm]{logos/ukri.png}}\hspace{3cm}%
-  \raisebox{-.5\height}{\includegraphics[height=4.2cm]{logos/eu.png}}\hspace{3cm}%
+  \raisebox{-.5\height}{\includegraphics[height=5cm]{logos/eu.png}}\hspace{3cm}%
   \raisebox{-.5\height}{\includegraphics[height=4.2cm]{logos/eloquence.pdf}}}
 
 \begin{document}
@@ -145,16 +145,13 @@
     {\bfseries Sound events are easier to predict from later stages. The projector aligns most
     closely with early stages.\par}
 
-    \begin{minipage}[c]{46cm}
+    \begin{minipage}[c]{49cm}
       \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
     \end{minipage}\hfill
-    \begin{minipage}[c]{25cm}
-      \raggedright\small\textbf{Figure 3.} (a) Sound-event prediction improves with depth. Linear
-      probes use mean-pooled features. Low-level acoustic predictability remains broadly stable
-      across the four stages. (b) The projector aligns most closely with early stages even before
-      training. The dashed curve shows mean CKA across three random initializations of the
-      projector. Similarity between teacher stages decreases with separation. CKA is 0.80 for
-      $t_0/t_1$ and 0.22 for $t_0/t_3$.
+    \begin{minipage}[c]{22cm}
+      \raggedright\small\textbf{Figure 3.} (a) Sound-event prediction improves with depth.
+      Low-level acoustic predictability remains broadly stable across the four stages.
+      (b) The projector aligns most closely with early stages even before training.
     \end{minipage}
   \end{block}
 
@@ -208,16 +205,31 @@
 
   \begin{block}{8. Contributions}
     \begin{enumerate}
+      \setlength{\itemsep}{20pt}
       \item \textbf{Encoder-free audio captioning.} CARD generates captions using a convolutional
         projector and LoRA-merged Qwen3-4B. Removing the pretrained audio encoder at inference
-        reduces the learned audio interface from 34.4M to 13.2M parameters.
+        reduces the learned audio interface from
+        \textbf{\color{posterblue}34.4M to 13.2M} parameters.
       \item \textbf{Cross-component distillation.} CARD routes early CLAP stages to the audio
         projector and later stages to the language model. Linear probes and centered kernel
         alignment support this assignment.
-      \item \textbf{Effect of teacher-stage assignment.} Matched routing improves CIDEr-D by 11.9
-        points on AudioCaps and 5.0 on Clotho over LLM-only distillation. Reversing the assignment
-        lowers scores on both benchmarks.
+      \item \textbf{Effect of teacher-stage assignment.} Matched routing improves CIDEr-D by
+        \textbf{\color{posterblue}11.9} points on AudioCaps and \textbf{\color{posterblue}5.0}
+        on Clotho over LLM-only distillation. Reversing the assignment lowers scores on both
+        benchmarks.
     \end{enumerate}
+
+    \vskip 20pt
+    \noindent\begin{minipage}[c]{6cm}\qrcode[height=6cm]{https://huggingface.co/KarthikKB1998}\end{minipage}\hspace{1.2cm}%
+    \begin{minipage}[c]{16.5cm}\raggedright
+      {\large\bfseries\color{posterblue}Models\par}\vskip 8pt
+      {\footnotesize CARD-Qwen3-4B-AudioCaps\\ CARD-Qwen3-4B-Clotho\\ CARD-Qwen3-4B-Phase1\par}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{6cm}\qrcode[height=6cm]{https://huggingface.co/spaces/KarthikKB1998/CARD-Audio-Captioning}\end{minipage}\hspace{1.2cm}%
+    \begin{minipage}[c]{13cm}\raggedright
+      {\large\bfseries\color{posterblue}Demo\par}\vskip 8pt
+      {\footnotesize Hugging Face Space\par}
+    \end{minipage}
   \end{block}
 \end{column}
 

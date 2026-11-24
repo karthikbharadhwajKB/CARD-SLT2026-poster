@@ -149,15 +149,12 @@
     {\bfseries \textcolor{posterblue}{Sound events} are easier to predict from later stages.
     \textcolor{posterblue}{The projector} aligns most closely with early stages.\par}
 
-    \begin{minipage}[c]{54cm}
-      \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}[c]{17cm}
-      \raggedright\small\textbf{Figure 3.} (a) Sound-event prediction improves with depth.
-      Low-level acoustic predictability remains broadly stable across the four stages.
-      (b) Centered kernel alignment (CKA): the projector aligns most closely with early stages,
-      even at random initialization.
-    \end{minipage}
+    \centering\includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
+
+    \raggedright\small\textbf{Figure 3.} (a) Linear probes on mean-pooled stage features: sound-event
+    mAP rises from 0.243 to 0.422, while acoustic predictability stays flat. (b) Centered kernel
+    alignment (CKA) between the projector and each teacher stage. The ordering is already present at
+    random initialization (dashed): the early stages are a target the projector can represent.
   \end{block}
 
 \end{column}

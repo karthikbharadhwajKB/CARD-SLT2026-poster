@@ -21,10 +21,8 @@
 \institute{\inst{1}School of Computer Science and Electronic Engineering, University of Essex \and
   \inst{2}Institute for Analytics and Data Science, University of Essex}
 
-\headerpoints{\textcolor{posterblue}{Keywords:}\enspace Audio captioning
-  \enspace\textperiodcentered\enspace Encoder-free models
-  \enspace\textperiodcentered\enspace Cross-component distillation
-  \enspace\textperiodcentered\enspace Audio-language models}
+\headerpoints{\textcolor{posterblue}{Early CLAP stages} ($t_0, t_1$) supervise the projector.
+  \textcolor{posterblue}{Later stages} ($t_2, t_3$) supervise the language model.}
 
 % logos and QR code
 \headerright{%
@@ -53,11 +51,7 @@
 % left
 \begin{column}{100cm}
   \begin{block}{1. Model architecture}
-    \centering\includegraphics[width=88cm, trim=46 13 23 19, clip]{figures/card_architecture.pdf}
-
-    \centering{\fontsize{54}{64}\selectfont\bfseries
-      \textcolor{posterblue}{Early CLAP stages} ($t_0, t_1$) supervise the projector.
-      \textcolor{posterblue}{Later stages} ($t_2, t_3$) supervise the language model.\par}
+    \centering\includegraphics[width=94cm, trim=46 13 23 19, clip]{figures/card_architecture.pdf}
 
     \raggedright\small\textbf{Figure 1.} CARD uses CLAP as a teacher during training and generates
     captions without a pretrained audio encoder at inference. At inference, CARD retains the shared,

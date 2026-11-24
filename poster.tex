@@ -136,7 +136,17 @@
   \end{block}
 
   \begin{block}{8. Contributions}
-    \todo{three contributions}
+    \begin{enumerate}
+      \item \textbf{Encoder-free audio captioning.} CARD generates captions using a convolutional
+        projector and LoRA-merged Qwen3-4B. Removing the pretrained audio encoder at inference
+        reduces the learned audio interface from 34.4M to 13.2M parameters.
+      \item \textbf{Cross-component distillation.} CARD routes early CLAP stages to the audio
+        projector and later stages to the language model. Linear probes and centered kernel
+        alignment support this assignment.
+      \item \textbf{Effect of teacher-stage assignment.} Matched routing improves CIDEr-D by 11.9
+        points on AudioCaps and 5.0 on Clotho over LLM-only distillation. Reversing the assignment
+        lowers scores on both benchmarks.
+    \end{enumerate}
   \end{block}
 \end{column}
 

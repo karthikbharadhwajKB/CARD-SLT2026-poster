@@ -2,6 +2,7 @@
 \documentclass[t,xcolor=table]{beamer}
 \usetheme{cardposter}
 \usepackage{qrcode}
+\usepackage{trimclip}
 
 \newcommand{\todo}[1]{\textcolor{gray}{\textit{#1}}}
 \newcommand{\placeholder}[3]{\fcolorbox{lightgray}{white}{%
@@ -120,8 +121,8 @@
   \end{block}
 
   \begin{block}{5. Distillation routing ablation}
-    {\small\setlength{\tabcolsep}{25pt}\renewcommand{\arraystretch}{1.0}
-    \begin{tabular}{@{}ll*{8}{c}@{}}
+    {\small\setlength{\tabcolsep}{30.5pt}\renewcommand{\arraystretch}{1.0}
+    \clipbox{0pt 0pt 0pt 0pt}{\begin{tabular}{@{}ll*{8}{c}@{}}
       \toprule
       & & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
       \cmidrule(lr){3-6} \cmidrule(l){7-10}
@@ -139,28 +140,29 @@
       \rowcolor{posterlight}
       \textbf{CARD*} & early $\rightarrow$ projector, late $\rightarrow$ LLM & \textbf{55.4} & \textbf{35.2} & \textbf{15.1} & \textbf{21.2} & \textbf{27.5} & \textbf{18.8} & \textbf{10.1} & \textbf{14.2} \\
       \bottomrule
-    \end{tabular}\par}
+    \end{tabular}}\par}
 
     {\footnotesize CD = CIDEr-D, SD = SPIDEr, SC = SPICE, MT = METEOR. All scores are percentages.
     SLAM-AAC retains the CLAP encoder used as CARD's teacher.\par}
 
     \textbf{Routing controls.} LLM-only distillation improves on \textit{No Distill} by 0.3 CIDEr-D
     points on AudioCaps and 0.2 on Clotho. Routing all stages to the projector lowers both scores
-    relative to \textit{No Distill}. Reversing CARD*'s assignment lowers both scores while
-    keeping two teacher stages per component.
+    relative to \textit{No Distill}. Reversing CARD*'s assignment lowers CIDEr-D from 55.4 to 50.0
+    on AudioCaps and from 27.5 to 22.8 on Clotho, while each component still receives two teacher stages.
   \end{block}
 
   \begin{block}{6. Teacher-stage analysis}
     {\bfseries \textcolor{posterblue}{Sound events} are easier to predict from later stages.
     \textcolor{posterblue}{The projector} aligns most closely with early stages.\par}
 
-    \begin{minipage}[c]{49cm}
+    \begin{minipage}[c]{54cm}
       \includegraphics[width=\linewidth]{figures/teacher_stages.pdf}
     \end{minipage}\hfill
-    \begin{minipage}[c]{22cm}
+    \begin{minipage}[c]{17cm}
       \raggedright\small\textbf{Figure 3.} (a) Sound-event prediction improves with depth.
       Low-level acoustic predictability remains broadly stable across the four stages.
-      (b) The projector aligns most closely with early stages even before training.
+      (b) Centered kernel alignment (CKA): the projector aligns most closely with early stages,
+      even at random initialization.
     \end{minipage}
   \end{block}
 
@@ -174,7 +176,7 @@
     loss on the target benchmark. LoRA rank and scaling are both 16.\par}
 
     {\small\setlength{\tabcolsep}{43pt}
-    \begin{tabular}{@{}l*{8}{c}@{}}
+    \clipbox{0pt 0pt 0pt 0pt}{\begin{tabular}{@{}l*{8}{c}@{}}
       \toprule
       & \multicolumn{4}{c}{AudioCaps} & \multicolumn{4}{c}{Clotho} \\
       \cmidrule(lr){2-5} \cmidrule(l){6-9}
@@ -185,7 +187,7 @@
       \rowcolor{posterlight}
       \textbf{Phase 1 + 2} & \textbf{55.4} & \textbf{35.2} & \textbf{15.1} & \textbf{21.2} & \textbf{27.5} & \textbf{18.8} & \textbf{10.1} & \textbf{14.2} \\
       \bottomrule
-    \end{tabular}\par}
+    \end{tabular}}\par}
 
     {\Large\bfseries\color{posterblue}+18.2} AudioCaps CIDEr-D gain from adding Phase 1 pretraining\\
     The same comparison gives a gain of 11.0 points on Clotho.
@@ -195,7 +197,7 @@
     first three rows are zero-shot on Clotho-AQA. The last row uses task-specific fine-tuning.\par}
 
     {\small\setlength{\tabcolsep}{99pt}
-    \begin{tabular}{@{}lccc@{}}
+    \clipbox{0pt 0pt 0pt 0pt}{\begin{tabular}{@{}lccc@{}}
       \toprule
       Training & \textit{No Distill} & CARD* & SLAM-AAC \\
       \midrule
@@ -206,7 +208,7 @@
       \midrule
       Fine-tuned on Clotho-AQA & 73.51 & 80.72 & 83.70 \\
       \bottomrule
-    \end{tabular}\par}
+    \end{tabular}}\par}
 
     {\Large\bfseries\color{posterblue}76.98\%} Zero-shot CARD* accuracy after Phase 1\\
     60.47\% for \textit{No Distill}. 80.72\% for CARD* after Clotho-AQA fine-tuning.
@@ -235,7 +237,7 @@
       {\footnotesize CARD-Qwen3-4B-AudioCaps\\ CARD-Qwen3-4B-Clotho\\ CARD-Qwen3-4B-Phase1\par}
     \end{minipage}\hfill
     \begin{minipage}[c]{8.5cm}\qrcode[level=L,height=8.5cm]{https://hf.co/spaces/KarthikKB1998/CARD-Audio-Captioning}\end{minipage}\hspace{1.8cm}%
-    \begin{minipage}[c]{12cm}\raggedright
+    \begin{minipage}[c]{9.8cm}\raggedright
       {\large\bfseries\color{posterblue}Demo\par}\vskip 8pt
       {\footnotesize Hugging Face Space\par}
     \end{minipage}

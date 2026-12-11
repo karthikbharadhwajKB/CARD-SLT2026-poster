@@ -5,8 +5,8 @@
 \RequirePackage{tgheros}
 \RequirePackage{booktabs}
 
-% page: A0 landscape, 118.9 x 84.1 cm
-\geometry{papersize={118.9cm,84.1cm}}
+% page: A0 portrait, 84.1 x 118.9 cm
+\geometry{papersize={84.1cm,118.9cm}}
 \setbeamersize{text margin left=2.5cm, text margin right=2.5cm}
 
 % font sizes
@@ -34,7 +34,9 @@
 \setbeamercolor{caption name}{fg=black}
 \setbeamertemplate{navigation symbols}{}
 
-% header: title block on the left, logos on the right
+% header: logos on top, then title block with the QR code on the right
+\newcommand{\headerlogos}[1]{\def\@headerlogos{#1}}
+\headerlogos{}
 \newcommand{\headerright}[1]{\def\@headerright{#1}}
 \headerright{}
 \newcommand{\headerpoints}[1]{\def\@headerpoints{#1}}
@@ -44,8 +46,10 @@
 
 \setbeamertemplate{headline}{%
   \vskip 1.4cm
+  \hbox to\paperwidth{\hskip 2.5cm\hbox to 79.1cm{\@headerlogos}\hfil}
+  \vskip 1.2cm
   \hbox to\paperwidth{\hskip 2.5cm
-    \begin{minipage}[c]{70cm}
+    \begin{minipage}[c]{69cm}
       \raggedright
       {\fontsize{84}{92}\selectfont\bfseries\inserttitle\par}
       \vskip 16pt
@@ -54,14 +58,14 @@
       {\small\color{postergrey}\insertinstitute\par}
     \end{minipage}%
     \hfill
-    \begin{minipage}[c]{43cm}
+    \begin{minipage}[c]{9cm}
       \raggedleft\@headerright
     \end{minipage}%
     \hskip 2.5cm}
   \vskip 0.7cm
-  \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 3pt width 113.9cm}\hfil}
+  \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 3pt width 79.1cm}\hfil}
   \vskip 0.5cm
-  \hbox to\paperwidth{\hfil\colorbox{posterlight}{\parbox[c][1.9cm][c]{\dimexpr113.9cm-2\fboxsep}{\centering\large\bfseries\@headerpoints}}\hfil}
+  \hbox to\paperwidth{\hfil\colorbox{posterlight}{\parbox[c][3.0cm][c]{\dimexpr79.1cm-2\fboxsep}{\centering\large\bfseries\@headerpoints}}\hfil}
   \vskip 0.5cm
 }
 
@@ -70,10 +74,10 @@
 \footercontent{}
 
 \setbeamertemplate{footline}{%
-  \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 1.5pt width 113.9cm}\hfil}
+  \hbox to\paperwidth{\hfil{\color{posterblue}\vrule height 1.5pt width 79.1cm}\hfil}
   \vskip 0.35cm
   \hbox to\paperwidth{\hskip 2.5cm
-    \begin{minipage}[c]{113.9cm}
+    \begin{minipage}[c]{79.1cm}
       \scriptsize\color{postergrey}\@footercontent
     \end{minipage}\hfil}
   \vskip 0.9cm
@@ -89,7 +93,7 @@
   \raggedright
   \setlength{\parskip}{13pt}%
 }
-\setbeamertemplate{block end}{\par\vskip 42pt}
+\setbeamertemplate{block end}{\par\vskip 32pt}
 
 % lists
 \setlength{\leftmargini}{31pt}

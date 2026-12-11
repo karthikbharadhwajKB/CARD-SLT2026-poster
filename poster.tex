@@ -25,22 +25,23 @@
 
 \headerpoints{\textcolor{posterblue}{\textbullet}\enspace
   \textcolor{posterblue}{Early CLAP stages} ($t_0, t_1$) supervise the projector.
-  \textcolor{posterblue}{Later stages} ($t_2, t_3$) supervise the language model.\hspace{2.5cm}
+  \textcolor{posterblue}{Later stages} ($t_2, t_3$) supervise the language model.\\[6pt]
   \textcolor{posterblue}{\textbullet}\enspace\textcolor{posterblue}{+11.9} CIDEr-D on AudioCaps and
   \textcolor{posterblue}{+5.0} on Clotho over LLM-only distillation.}
 
-% logos and QR code
-\headerright{%
-  \raisebox{-.5\height}{\includegraphics[width=8cm]{logos/essex.pdf}}\hspace{1.2cm}%
-  \raisebox{-.5\height}{\includegraphics[width=12cm]{logos/iads.png}}\hspace{1.2cm}%
+\headerlogos{%
+  \raisebox{-.5\height}{\includegraphics[width=8cm]{logos/essex.pdf}}\hfill
+  \raisebox{-.5\height}{\includegraphics[width=12cm]{logos/iads.png}}\hfill
   \raisebox{-.5\height}{\shortstack{\includegraphics[width=12cm]{logos/slt2026.png}\\[3mm]
-    {\scriptsize\color{postergrey}IEEE SLT \textperiodcentered\ 13--16 December 2026}}}\hspace{1.2cm}%
-  % 10mm below the QR code so the quiet zone stays empty
-  \raisebox{-.5\height}{\shortstack{\qrcode[height=7cm]{https://github.com/KarthikKolluriKB/CARD}\\[10mm]
-    {\large\bfseries\color{posterblue}Code}}}}
+    {\scriptsize\color{postergrey}IEEE SLT \textperiodcentered\ 13--16 December 2026}}}}
+
+% 10mm below the QR code so the quiet zone stays empty
+\headerright{%
+  \shortstack{\qrcode[height=7cm]{https://github.com/KarthikKolluriKB/CARD}\\[10mm]
+    {\large\bfseries\color{posterblue}Code}}}
 
 \footercontent{%
-  \parbox{88cm}{\raggedright This work was supported by a Knowledge Transfer Partnership project
+  \parbox{52cm}{\raggedright This work was supported by a Knowledge Transfer Partnership project
     (Project No.~10131983), funded by UKRI through Innovate UK in collaboration with Hivedome.
     This work was also partially funded by UKRI and the European Union's Horizon Europe Research
     and Innovation Programme through the ELOQUENCE project (Grant Agreement No.~101135916).}%
@@ -94,10 +95,6 @@
     \highlight{\centering Phase 1: $L = L_\text{cap} + L_\text{proj} + L_\text{llm}$
       \qquad Phase 2: $L = L_\text{cap}$}
   \end{block}
-\end{column}
-
-% middle
-\begin{column}{38cm}
   \begin{block}{4. Captioning results}
     \includegraphics[width=\linewidth]{figures/cider_results.pdf}
 
@@ -108,6 +105,10 @@
     split, using a beam size of 4. SLAM-AAC retains the CLAP encoder at inference.\par}
   \end{block}
 
+\end{column}
+
+% right
+\begin{column}{38cm}
   \begin{block}{5. Distillation routing ablation}
     {\scriptsize\setlength{\tabcolsep}{15pt}\renewcommand{\arraystretch}{1.0}
     \clipbox{0pt 0pt 0pt 0pt}{\begin{tabular}{@{}ll*{8}{c}@{}}
@@ -148,10 +149,6 @@
     mAP rises from 0.243 to 0.422. (b) Centered kernel alignment (CKA) between the projector and
     each teacher stage.
   \end{block}
-\end{column}
-
-% right
-\begin{column}{33.9cm}
   \begin{block}{7. Two-phase training and generalization}
     \textbf{Phase-wise ablation.} {\small Phase 1 combines captioning and distillation on a mixture
     of captioned-audio datasets.\par}
@@ -163,11 +160,11 @@
     {\Large\bfseries\color{posterblue}+18.2} AudioCaps CIDEr-D gain from adding Phase 1 pretraining\\
     The same comparison gives a gain of 11.0 points on Clotho.
 
-    \vskip 45pt
+    \vskip 21pt
     \textbf{Generalization to Clotho-AQA.} {\small Accuracy (\%) on 1,442 yes/no test questions.\par}
 
-    {\small\setlength{\tabcolsep}{60pt}\renewcommand{\arraystretch}{1.5}
-    \begin{tabular}{@{}lccc@{}}
+    {\small\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.3}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
       \toprule
       Training & \textit{No Distill} & \textbf{CARD*} & SLAM-AAC \\
       \midrule
@@ -177,16 +174,16 @@
       \midrule
       Fine-tuned on Clotho-AQA & 73.51 & \textbf{80.72} & 83.70 \\
       \bottomrule
-    \end{tabular}\par}
+    \end{tabular*}\par}
 
-    \vskip 20pt
+    \vskip 10pt
     {\Large\bfseries\color{posterblue}76.98\%} Zero-shot CARD* accuracy after Phase 1, against
     60.47\% without distillation
   \end{block}
 
   \begin{block}{8. Contributions}
     \begin{enumerate}
-      \setlength{\itemsep}{33pt}
+      \setlength{\itemsep}{12pt}
       \item \textbf{Encoder-free audio captioning.} Removing the pretrained audio encoder at inference
         reduces the learned audio interface from
         \textbf{\color{posterblue}34.4M to 13.2M} parameters.
